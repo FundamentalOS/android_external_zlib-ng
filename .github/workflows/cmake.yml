@@ -657,12 +657,12 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         show-progress: false
 
     - name: Checkout test corpora
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       # Don't test against all corpora with MinGW due to Wine being unable to run parallel jobs
       # without connection timeout. Without parallel jobs test runs using Wine take close to an hour.
       # Also don't test the extra corpora with Sanitizer builds or RISC-V, due to their slow testing.
@@ -869,7 +869,7 @@ jobs:
     if: cancelled() == false
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         show-progress: false
 
