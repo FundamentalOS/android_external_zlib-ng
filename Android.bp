@@ -1,0 +1,87 @@
+// zlib-ng sources exposed as filegroups so external/zlib's libz can compile
+// them directly (keeps libz's source-based ABI dump complete), plus a headers
+// module exporting the compat zlib.h/zconf.h. Pristine zlib-ng checkout + this
+// file + android_generated/ only.
+
+package { default_visibility: ["//visibility:public"] }
+
+filegroup {
+    name: "libz_ng_common_srcs",
+    srcs: [
+        "adler32.c",
+        "compress.c",
+        "cpu_features.c",
+        "crc32.c",
+        "crc32_braid_comb.c",
+        "deflate.c",
+        "deflate_fast.c",
+        "deflate_huff.c",
+        "deflate_medium.c",
+        "deflate_quick.c",
+        "deflate_rle.c",
+        "deflate_slow.c",
+        "deflate_stored.c",
+        "functable.c",
+        "gzlib.c",
+        "gzread.c",
+        "gzwrite.c",
+        "infback.c",
+        "inflate.c",
+        "inftrees.c",
+        "insert_string.c",
+        "insert_string_roll.c",
+        "trees.c",
+        "uncompr.c",
+        "zutil.c",
+        "arch/generic/adler32_c.c",
+        "arch/generic/adler32_fold_c.c",
+        "arch/generic/chunkset_c.c",
+        "arch/generic/compare256_c.c",
+        "arch/generic/crc32_braid_c.c",
+        "arch/generic/crc32_chorba_c.c",
+        "arch/generic/crc32_fold_c.c",
+        "arch/generic/slide_hash_c.c",
+    ],
+}
+
+filegroup {
+    name: "libz_ng_arm64_srcs",
+    srcs: [
+        "arch/arm/adler32_neon.c",
+        "arch/arm/arm_features.c",
+        "arch/arm/chunkset_neon.c",
+        "arch/arm/compare256_neon.c",
+        "arch/arm/crc32_armv8.c",
+        "arch/arm/slide_hash_neon.c",
+    ],
+}
+
+// PUBLIC compat headers (zlib.h/zconf.h) exported to libz consumers, and used
+// (listed first) when compiling zlib-ng's own sources so they win over
+// external/zlib's Chromium zlib.h. ABI-compatible with standard zlib.
+cc_library_headers {
+    name: "libz_ng_headers",
+    host_supported: true,
+    native_bridge_supported: true,
+    vendor_available: true,
+    product_available: true,
+    ramdisk_available: true,
+    vendor_ramdisk_available: true,
+    recovery_available: true,
+    export_include_dirs: [
+        "android_generated",
+    ],
+    target: {
+        windows: {
+            enabled: true,
+        },
+        linux_bionic: {
+            enabled: true,
+        },
+    },
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    min_sdk_version: "apex_inherit",
+}
