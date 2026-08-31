@@ -884,7 +884,7 @@ jobs:
         echo "COVERAGE_REPORTS=`ls -p *.xml | grep -v / | tr '\n' ',' | sed 's/,$//g'`" >> $GITHUB_ENV
 
     - name: Upload reports to codecov
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
       if: (env.CODECOV_TOKEN != '' || github.repository == 'zlib-ng/zlib-ng')
       with:
         files: ${{ env.COVERAGE_REPORTS }}
