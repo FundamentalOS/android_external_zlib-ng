@@ -1803,6 +1803,20 @@ Z_EXTERN int Z_EXPORT gzgetc_(gzFile file);  /* backward compatibility */
    Z_EXTERN unsigned long Z_EXPORT adler32_combine64(unsigned long, unsigned long, z_off64_t);
    Z_EXTERN unsigned long Z_EXPORT crc32_combine64(unsigned long, unsigned long, z_off64_t);
    Z_EXTERN unsigned long Z_EXPORT crc32_combine_gen64(z_off64_t);
+#elif defined(__ANDROID__) && defined(Z_INTERNAL)
+   /* Bionic never defines _LFS64_LARGEFILE, so Z_LARGE64/Z_WANT64 are never
+    * set on Android and the block above is skipped, while gzlib.c and the
+    * combine helpers still define these entry points (z_off64_t collapses
+    * to z_off_t). Android has always exported them from libz.so; keep them
+    * declared for the library build so the ABI dump matches the zlib.h
+    * Android shipped before zlib-ng. */
+   Z_EXTERN gzFile Z_EXPORT gzopen64(const char *, const char *);
+   Z_EXTERN z_off64_t Z_EXPORT gzseek64(gzFile, z_off64_t, int);
+   Z_EXTERN z_off64_t Z_EXPORT gztell64(gzFile);
+   Z_EXTERN z_off64_t Z_EXPORT gzoffset64(gzFile);
+   Z_EXTERN unsigned long Z_EXPORT adler32_combine64(unsigned long, unsigned long, z_off64_t);
+   Z_EXTERN unsigned long Z_EXPORT crc32_combine64(unsigned long, unsigned long, z_off64_t);
+   Z_EXTERN unsigned long Z_EXPORT crc32_combine_gen64(z_off64_t);
 #endif
 #endif
 
